@@ -1,6 +1,16 @@
 # L8Nite TX
 
-L8Nite TX is a self-hosted internet radio station. The listener and studio monitor play the same live studio mix. Liquidsoap feeds the post-master stereo mix to a private Ogg FLAC mount at 44.1 kHz. The relay delivers timed lossless FLAC blocks for precise sync and continuous stereo FLAC for native phone playback. Upload your music, control the broadcast, and check listeners and track information from the transmit dashboard. A connected live DJ can take over from the rotation.
+L8Nite TX is a self-hosted internet radio station. It gives listeners a live web player and gives station operators a browser-based studio for running the broadcast. You can hear the station at [l8nitetx.com](https://l8nitetx.com/).
+
+## What you can do
+
+- **Listen live** on a phone or computer, see what’s playing, and browse the published schedule and recent tracks.
+- **Run a station** from the Transmit dashboard. Upload music, create playlists, schedule shows, and monitor the live programme and listener activity.
+- **Go on air** with browser push-to-talk or connect a live DJ source that takes over from the music rotation.
+
+## How it works
+
+Liquidsoap mixes the programme and sends the stereo signal to a private Icecast mount as Ogg FLAC at 44.1 kHz. An FFmpeg relay delivers timed lossless FLAC blocks for synchronized web playback and continuous FLAC for supported phones. Node.js serves the studio and station APIs, and Nginx serves the website and routes listener requests. The listener and studio monitor hear the same mix.
 
 ## Build this project yourself
 
