@@ -1,0 +1,17 @@
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __STATION_HOST__;
+
+    root __STATION_ROOT__;
+    index index.html;
+    auth_basic off;
+    auth_request off;
+    allow all;
+    include /etc/nginx/snippets/l8nite-tx-srv-routes.conf;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+}

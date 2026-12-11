@@ -1,0 +1,30 @@
+[Unit]
+Description=L8Nite TX transmit dashboard
+After=network.target l8nite-icecast.service
+
+[Service]
+User=l8nite-admin
+Group=l8nite-admin
+SupplementaryGroups=l8nite-radio
+WorkingDirectory=/usr/local/lib/l8nite-tx/admin
+# systemd keeps the runtime directory writable even with a site-specific
+# ReadWritePaths override. Only the proxy subdirectory grants Nginx access.
+RuntimeDirectory=l8nite-admin
+RuntimeDirectoryMode=0711
+ExecStartPre=+/usr/bin/install -d -m 2750 -o l8nite-admin -g www-data /run/l8nite-admin/proxy
+ExecStartPre=/usr/bin/rm -f /run/l8nite-admin/proxy/http.sock
+LoadCredential=microphone:/etc/l8nite-tx/microphone
+Environment=L8NITE_ADMIN_CREDENTIALS=/var/lib/l8nite-tx/admin/admin-login.json
+ExecStart=/usr/bin/node /usr/local/lib/l8nite-tx/admin/server.mjs
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# Keep uploads and music on one mount so completed uploads can be hard-linked.
+ReadWritePaths=/var/lib/l8nite-tx
+ReadOnlyPaths=-/var/lib/l8nite-tx/state
+
+[Install]
+WantedBy=multi-user.target

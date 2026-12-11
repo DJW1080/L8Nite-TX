@@ -135,6 +135,8 @@ The shared `l8nite` account uses the password `l8nite` for read-only studio acce
 
 ## Run the station
 
+Signing in as the read-only `l8nite` viewer with **Neon After Dark** selected unlocks **L8Nite**, **Tech** and **Sea Glass** in the listener and studio theme menus. The browser keeps the unlock for one year after sign-in, including after logout. Clearing the station’s cookies removes it.
+
 After sign-in, **Transmit** shows the live programme and **Current listeners** alongside the audio format and uptime. The count updates about every five seconds and counts active live playback sessions, matching **Stats**. The header’s colour swatch opens the theme picker. Choose Cyan (default), Ultraviolet, Amber Terminal, Phosphor, Neon After Dark, Daylight or Classic. Classic uses the original slate-grey console and sky-blue controls. The player, sign-in screen and studio share the choice in this browser. The **On-air level** fader adjusts the master signal for the live broadcast after you choose **Apply to broadcast**. The saved level survives a transmitter restart. **Monitor volume** affects your device immediately. Choose the monitor speaker when the browser supports audio output selection, or use the system sound settings. You can change studio pages while monitoring or uploading.
 
 On **Transmit**, choose **Enable microphone** and grant the browser access. Set **Microphone volume** from 0% (mute) to 100% (original input level). The setting is saved on this device, and the input meter follows that level. Select your input, then press and hold **Hold to talk** with a mouse, touch, or the focused button’s Space or Enter key. The microphone joins the programme before the master fader. Music lowers while you talk and returns on release. The stream monitor mutes locally during speech. Leaving the studio or losing the connection releases the talk input. The public stream and Station sync carry the same mix with their usual playback delays. Microphone capture needs HTTPS or localhost and a connected transmitter.
@@ -200,6 +202,8 @@ Existing `scheduleTimeZone` and `schedule` fields in `station.json` supply the i
 Use **Transmit** to start a broadcast manually or **Playlist** to override the rotation between scheduled starts. Recently played tracks are recorded by the transmit service even when nobody has either page open. Both pages read the same history, which is retained across restarts in the admin state directory.
 
 ### Broadcast a saved playlist
+
+The Library’s **Playlists** field lists every saved playlist containing that recording. On phones the field appears below the track details. A track used twice in one playlist shows that playlist once.
 
 On the **Playlist** page, select **New playlist**, add tracks from the library, arrange them in **Play order**, and select **Save playlist**. Select **Broadcast** on a saved playlist to play it from the first track. **Restart** starts the selected playlist over. **Now playing** shows elapsed time and total duration when the source reports them.
 

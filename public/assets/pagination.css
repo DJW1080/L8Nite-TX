@@ -1,0 +1,16 @@
+.list-pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px 12px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.list-pager[hidden] { display: none; }
+.list-pager .button { min-height: 36px; padding: 6px 10px; font-size: inherit; }
+.operation-dialog.playlist-editor { width: min(780px, calc(100% - 32px)); }
+.playlist-picker .list-pager { justify-content: flex-start; }
+.playlist-picker .playlist-pick-list, .telemetry-connections .telemetry-scroll { max-height: none; }

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en" data-studio-role="admin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="robots" content="noindex">
+  <title>Transmit dashboard · L8Nite RX</title>
+  <link rel="icon" href="/assets/signal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/theme.css?v=neon-library">
+  <link rel="stylesheet" href="/assets/transmit.css?v=neon-library">
+  <link rel="stylesheet" href="/assets/air-light.css?v=mobile-uptime">
+  <link rel="stylesheet" href="/assets/pagination.css">
+  <link rel="stylesheet" href="/assets/studio-console.css?v=neon-library">
+  <script src="/assets/theme.js?v=neon-library"></script>
+  <script type="module" src="/assets/studio-pages.js"></script>
+  <script type="module" src="/assets/transmit.js?v=skip-receipts"></script>
+  <script type="module" src="/assets/library.js?v=neon-library"></script>
+  <script type="module" src="/assets/playlists.js?v=skip-receipts"></script>
+  <script type="module" src="/assets/account.js?v=skip-receipts"></script>
+  <script type="module" src="/assets/program-admin.js?v=viewer"></script>
+  <script type="module" src="/assets/visitors.js?v=viewer"></script>
+  <script type="module" src="/assets/listener-telemetry.js?v=known-counts"></script>
+</head>
+<body>
+  <header class="transmit-header transmit-shell dashboard-header">
+    <a class="transmit-brand" href="/" aria-label="L8Nite RX home">
+      <svg class="transmit-mark" viewBox="0 0 56 56" width="44" height="44" aria-hidden="true"><path d="M19.5 20a12 12 0 0 0 0 16m17-16a12 12 0 0 1 0 16M14 15a19 19 0 0 0 0 26m28-26a19 19 0 0 1 0 26"/><circle cx="28" cy="28" r="4"/></svg>
+      <span>L8Nite <b>RX</b></span>
+    </a>
+    <span class="console-name">Studio console<!-- ACCESS_LABEL --></span>
+    <div class="header-actions">
+      <span class="console-clock" hidden><span>UTC</span> <time data-console-clock></time></span>
+      <a class="button secondary" href="/">Station ↗</a>
+      <details class="theme-picker" hidden>
+        <summary aria-label="Choose colour theme" title="Choose colour theme"><span class="theme-swatches" aria-hidden="true"></span><svg class="theme-symbol" width="18" height="18" aria-hidden="true"><use href="/assets/listener-icons.svg?v=six-themes#sun"></use></svg><span class="theme-caption">Theme</span></summary>
+      </details>
+    </div>
+  </header>
+
+  <nav class="studio-nav transmit-shell" aria-label="Transmit pages">
+    <a href="#transmit" aria-controls="view-transmit" aria-current="page"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4m8.4-8.4a6 6 0 0 1 0 8.4M4.8 4.8a10.2 10.2 0 0 0 0 14.4m14.4-14.4a10.2 10.2 0 0 1 0 14.4"/></svg>Transmit</a>
+    <a href="#stats" aria-controls="view-stats"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18M6 16v-4m6 4V5m6 11V9"/></svg>Stats</a>
+    <a href="#library" aria-controls="view-library"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h4v14H3zm7 0h4v14h-4zm6 1 3-1 3 13-3 1z"/></svg>Library</a>
+    <a href="#playlist" aria-controls="view-playlist"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h14M3 11h11M3 16h6m6-4 6 4-6 4z"/></svg>Playlist</a>
+    <a href="#schedule" aria-controls="view-schedule"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2"/></svg>Schedule</a>
+    <a href="#account" aria-controls="view-account"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Account</a>
+  </nav>
+
+  <main class="transmit-dashboard transmit-shell">
+    <section class="studio-page" id="view-account" aria-labelledby="account-heading" hidden>
+      <h1 id="account-heading" tabindex="-1">Account</h1>
+      <section class="transmit-panel account-panel" aria-labelledby="account-session">
+        <h2 id="account-session">Studio access</h2>
+        <p>Signed in as <strong><!-- ACCOUNT_USERNAME --></strong></p>
+        <div class="account-actions">
+          <button class="button primary" type="button" data-open-password>Change password</button>
+          <form method="post" action="/transmit/logout">
+            <button class="button secondary" type="submit">Sign out</button>
+          </form>
+        </div>
+        <p class="account-feedback" role="status" data-password-feedback></p>
+      </section>
+    </section>
+
+    <section class="studio-page" id="view-transmit" aria-labelledby="transmit-heading">
+      <div class="studio-page-head">
+        <h1 id="transmit-heading" tabindex="-1">Transmit</h1>
+        <button class="button secondary" type="button" data-refresh>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6m6 0a8 8 0 1 0 .2 4"/></svg>
+          Refresh status
+        </button>
+      </div>
+      <section class="transmit-panel broadcast" aria-labelledby="broadcast-title">
+        <div class="broadcast-head">
+          <div class="broadcast-signal">
+            <h2 id="broadcast-title">Broadcast status</h2>
+            <div>
+              <div class="air-status">
+                <p class="broadcast-state" data-broadcast-state="checking" role="status">
+                  <span class="air-light" aria-hidden="true"></span>
+                  <span data-broadcast-state-label>Checking</span>
+                </p>
+                <span class="broadcast-uptime">
+                  <span id="uptime-label">Uptime</span>
+                  <span data-uptime role="timer" aria-labelledby="uptime-label">—</span>
+                </span>
+              </div>
+              <p class="broadcast-detail" data-broadcast-detail></p>
+            </div>
+            <div class="broadcast-controls" role="group" aria-label="Broadcast controls">
+              <button class="button secondary" type="button" data-skip disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 9 7-9 7V5Zm9 0 9 7-9 7V5Z"/></svg>
+                <span>Skip track</span>
+              </button>
+              <button class="button secondary" type="button" data-broadcast-toggle disabled>
+                <svg class="toggle-start" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.87l13 7.5a1 1 0 0 1 0 1.74l-13 7.5A1 1 0 0 1 6 19.5z"/></svg>
+                <svg class="toggle-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+                <span data-broadcast-label>Start broadcast</span>
+              </button>
+            </div>
+          </div>
+          <div class="broadcast-track">
+            <div class="track-artwork">
+              <img data-track-artwork width="180" height="180" alt="" hidden>
+            </div>
+            <div>
+              <h3>Now playing</h3>
+              <p><strong data-track>—</strong><span data-artist></span></p>
+              <div class="track-timing" data-track-timing hidden>
+                <progress data-track-progress aria-label="Current track progress" hidden></progress>
+                <div class="track-times">
+                  <span data-track-elapsed aria-label="Track time elapsed">0:00</span>
+                  <span data-track-duration aria-label="Track duration"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <dl class="broadcast-metrics">
+            <div><dt>Current listeners</dt><dd data-audience-current>—</dd></div>
+            <div><dt>Live format</dt><dd data-live-format>—</dd></div>
+          </dl>
+        </div>
+        <p class="control-feedback" role="status" data-control-feedback></p>
+      </section>
+
+      <div class="studio-columns">
+        <section class="transmit-panel output-panel" aria-labelledby="output-title">
+          <h2 id="output-title"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4m8 3v4M9 17v4" stroke-width="4"/></svg>Programme output</h2>
+          <p>Master level for the live broadcast.</p>
+          <form data-master-form class="master-form">
+            <label for="master-level">On-air level <output data-master-value for="master-level">—</output></label>
+            <input id="master-level" type="range" min="0" max="100" step="1" value="100" data-master-level disabled>
+            <div class="fader-scale" aria-hidden="true"><span>Silent</span><span>Unity gain</span></div>
+            <button class="button secondary" type="submit" data-master-apply disabled>Apply to broadcast</button>
+            <p class="control-feedback" role="status" data-master-feedback></p>
+          </form>
+          <figure class="programme-spectrum" aria-labelledby="spectrum-caption">
+            <figcaption id="spectrum-caption">Stereo spectrum <small class="spectrum-range" title="Band levels from −72 to 0 dBFS. Red steps at −12, −8 and −4 dBFS.">Red ≥ −12 dBFS</small> <span data-spectrum-status role="status">Standby</span></figcaption>
+            <div class="spectrum-display">
+              <div class="spectrum-channel">
+                <span>Left</span>
+                <svg viewBox="0 0 360 70" preserveAspectRatio="none" role="img" aria-label="Left channel frequency spectrum">
+                  <desc></desc>
+                  <defs>
+                    <!-- One frequency column, with three red, three yellow and eight lower-level LEDs. -->
+                    <pattern id="spectrum-levels" patternUnits="userSpaceOnUse" width="10" height="70">
+                      <g fill="none" stroke-width="8" stroke-dasharray="3.6 1.4" shape-rendering="crispEdges">
+                        <path class="spectrum-led-red" d="M5 0v15"/>
+                        <path class="spectrum-led-yellow" d="M5 15v15"/>
+                        <path class="spectrum-led-base" d="M5 30v40"/>
+                      </g>
+                    </pattern>
+                  </defs>
+                  <rect class="spectrum-unlit" width="360" height="70" fill="url(#spectrum-levels)"/>
+                  <path data-spectrum-bars fill="url(#spectrum-levels) #52dc80"></path>
+                </svg>
+              </div>
+              <div class="spectrum-channel">
+                <span>Right</span>
+                <svg viewBox="0 0 360 70" preserveAspectRatio="none" role="img" aria-label="Right channel frequency spectrum">
+                  <desc></desc>
+                  <rect class="spectrum-unlit" width="360" height="70" fill="url(#spectrum-levels)"/>
+                  <path data-spectrum-bars fill="url(#spectrum-levels) #52dc80"></path>
+                </svg>
+              </div>
+              <div class="spectrum-scale"><span>32 Hz</span><span>64</span><span>128</span><span>256</span><span>512</span><span>1k</span><span>2k</span><span>4k</span><span>8k</span><span>16k</span></div>
+            </div>
+          </figure>
+        </section>
+        <section class="transmit-panel mic-panel" aria-labelledby="mic-title">
+          <div class="mic-heading">
+            <h2 id="mic-title"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></svg>Microphone</h2>
+            <span class="mic-state" data-mic-state>Off</span>
+          </div>
+          <p class="studio-hint" id="mic-hint">Hold to speak on air. Release to return to music.</p>
+          <div class="mic-volume">
+            <label for="mic-volume">Microphone volume <output for="mic-volume" data-mic-percent>100%</output></label>
+            <input id="mic-volume" data-mic-volume type="range" min="0" max="100" step="1" value="100">
+          </div>
+          <div class="mic-tools">
+            <button type="button" class="button secondary" data-mic-enable disabled>Enable microphone</button>
+            <button type="button" class="button talk-button" data-mic-talk aria-pressed="false" aria-describedby="mic-hint" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></svg>
+              Hold to talk
+            </button>
+          </div>
+          <div class="mic-input" data-mic-input hidden>
+            <label for="mic-device">Microphone input</label>
+            <select id="mic-device" data-mic-device><option value="">System default</option></select>
+            <label for="mic-level">Input level</label>
+            <meter id="mic-level" data-mic-level min="0" max="1" value="0"></meter>
+          </div>
+          <p class="studio-hint" data-mic-feedback role="status"></p>
+        </section>
+        <section class="transmit-panel monitor-panel" aria-labelledby="monitor-title">
+          <div>
+            <h2 id="monitor-title"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="4" height="7" rx="1"/><rect x="17" y="12" width="4" height="7" rx="1"/></svg>Stream monitor</h2>
+            <p><!-- MONITOR_NOTICE --></p>
+          </div>
+          <div class="monitor-routing">
+            <label for="monitor-level">Monitor volume <output data-monitor-percent for="monitor-level">75%</output></label>
+            <input id="monitor-level" type="range" min="0" max="100" value="75" data-monitor-volume>
+            <label for="monitor-speaker">Monitor speakers</label>
+            <select id="monitor-speaker" data-monitor-speaker><option value="">System default</option></select>
+            <button type="button" class="button secondary" data-speaker-pick hidden>Choose another device</button>
+            <p class="studio-hint" data-speaker-help></p>
+          </div>
+          <button class="button primary monitor-button" type="button" data-monitor disabled>
+            <svg class="monitor-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.87l13 7.5a1 1 0 0 1 0 1.74l-13 7.5A1 1 0 0 1 6 19.5z"/></svg>
+            <svg class="monitor-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+            <span data-monitor-label>Start monitor</span>
+          </button>
+          <p class="monitor-feedback" role="status" data-monitor-feedback></p>
+          <audio data-monitor-audio preload="none" hidden></audio>
+        </section>
+
+      </div>
+      <section class="transmit-panel routing-panel" aria-labelledby="routing-title">
+        <h2 id="routing-title"><svg class="console-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="9" width="5" height="6" rx="1"/><path d="M7 12h4m0-6v12m0-12h6m-6 12h6"/><rect x="17" y="3" width="5" height="6" rx="1"/><rect x="17" y="15" width="5" height="6" rx="1"/></svg>Signal routing</h2>
+        <div class="routing-tables">
+          <table>
+            <caption>Public output</caption>
+            <tbody>
+              <tr><th scope="row">Encoder</th><td>FLAC · stereo</td></tr>
+              <tr><th scope="row">Sample rate</th><td>44.1 kHz</td></tr>
+              <tr><th scope="row">Studio relay connections</th><td data-listeners>—</td></tr>
+              <tr><th scope="row">Public feed</th><td><a href="/" target="_blank" rel="noopener">Open live player ↗</a></td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Live encoder <span>SSH tunnel</span></caption>
+            <tbody>
+              <tr><th scope="row">Host</th><td>127.0.0.1</td></tr>
+              <tr><th scope="row">Port</th><td>8005</td></tr>
+              <tr><th scope="row">Mount</th><td>/studio</td></tr>
+              <tr><th scope="row">Username</th><td>source</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="studio-page" id="view-stats" aria-labelledby="stats-heading" hidden>
+      <h1 id="stats-heading" tabindex="-1">Stats</h1>
+      <section class="transmit-panel" aria-labelledby="audience-title">
+        <h2 id="audience-title">Listening activity</h2>
+        <dl class="audience-metrics">
+          <div><dt>Listening now</dt><dd data-audience-current>—</dd></div>
+          <div><dt>Total listening sessions</dt><dd data-audience-total>—</dd><small data-audience-since></small></div>
+          <div><dt>Peak simultaneous listeners</dt><dd data-audience-peak>—</dd><small data-audience-when></small></div>
+        </dl>
+        <p class="studio-hint" data-audience-detail>Loading audience measurements…</p>
+      </section>
+      <section class="transmit-panel" aria-labelledby="trend-heading">
+        <div class="library-head"><h2 id="trend-heading">Audience trends</h2>
+          <label>Time range <select data-chart-hours><option value="1">Last hour</option><option value="6">Last 6 hours</option><option value="24" selected>Last 24 hours</option></select></label>
+        </div>
+        <div class="chart-grid">
+          <figure><figcaption>Peak listeners per interval</figcaption><div data-audience-chart="peak"></div></figure>
+          <figure><figcaption>New sessions per interval</figcaption><div data-audience-chart="sessions"></div></figure>
+        </div>
+        <p data-audience-chart-note class="studio-hint"></p>
+      </section>
+      <section class="transmit-panel telemetry-panel" aria-labelledby="telemetry-title">
+        <header class="telemetry-head">
+          <h2 id="telemetry-title">Stream traffic</h2>
+          <p class="telemetry-sample" data-telemetry-sample hidden>Sampled <time data-telemetry-sampled-at></time></p>
+        </header>
+        <div class="telemetry-layout">
+          <dl class="telemetry-metrics">
+            <div><dt>Live audio transfer</dt><dd data-telemetry-rate>—</dd></div>
+            <div><dt>Audio served since restart</dt><dd data-telemetry-total>—</dd></div>
+          </dl>
+          <div class="telemetry-connections">
+            <h3 id="telemetry-connections-title">Listeners and studio monitors</h3>
+            <p class="telemetry-feedback" data-telemetry-feedback role="status">Checking connections…</p>
+            <div class="telemetry-scroll" data-telemetry-scroll role="region" aria-labelledby="telemetry-connections-title" tabindex="0" hidden>
+              <ul class="telemetry-list" data-telemetry-list role="list"></ul>
+            </div>
+            <nav class="list-pager" aria-label="Active listener pages" data-telemetry-pager hidden></nav>
+          </div>
+        </div>
+      </section>
+
+      <section class="transmit-panel" aria-labelledby="visitors-title">
+        <header class="telemetry-head"><h2 id="visitors-title">Unique visitors</h2><span data-visitor-total></span></header>
+        <p class="studio-hint">The 100,000 most recently seen browsers. Total page opens include earlier visitors. Times are local.</p>
+        <p class="studio-hint" data-visitor-storage hidden></p>
+        <p class="telemetry-feedback" role="status" data-visitor-feedback></p>
+        <div class="visitor-table-wrap" data-visitor-table hidden>
+          <table class="visitor-table" aria-label="Station page visitors">
+            <thead><tr><th scope="col">Visitor</th><th scope="col">Browser</th><th scope="col">First visit</th><th scope="col">Last visit</th><th scope="col">Page opens</th></tr></thead>
+            <tbody data-visitor-list></tbody>
+          </table>
+        </div>
+        <nav class="list-pager" aria-label="Visitor pages" data-visitor-pager hidden></nav>
+      </section>
+
+      <section class="transmit-panel program-history" aria-labelledby="program-history-title">
+        <div class="program-history-heading">
+          <h2 id="program-history-title">Recently played</h2>
+          <svg aria-hidden="true"><use href="/assets/listener-icons.svg?v=six-themes#music"></use></svg>
+        </div>
+        <ol class="program-history-list" data-program-history>
+          <li class="program-empty">Loading history…</li>
+        </ol>
+        <nav class="list-pager" aria-label="Recent track pages" data-history-pager hidden></nav>
+        <p class="program-feedback" role="status" data-history-feedback></p>
+      </section>
+    </section>
+
+    <section class="studio-page" id="view-library" aria-labelledby="library-heading" hidden>
+      <h1 id="library-heading" tabindex="-1">Library</h1>
+      <section class="transmit-panel library-panel" aria-labelledby="library-title">
+        <div class="library-head">
+          <div>
+            <h2 id="library-title">Music library</h2>
+            <p>MP3, M4A, and FLAC files play in the rotation.</p>
+          </div>
+          <input type="file" multiple accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/flac,audio/x-flac,.mp3,.m4a,.flac" data-track-files hidden>
+          <button class="button primary" type="button" data-upload disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/></svg>
+            <span data-upload-label>Upload audio</span>
+          </button>
+        </div>
+        <progress class="upload-progress" data-upload-progress max="100" value="0" aria-label="Upload progress" hidden></progress>
+        <p class="library-feedback" role="status" data-library-feedback></p>
+        <div class="library-toolbar">
+          <label class="library-search">
+            <span>Search tracks</span>
+            <input type="search" placeholder="Artist, album, or title" data-library-search disabled>
+          </label>
+          <label>
+            <span>Sort by</span>
+            <select data-library-sort disabled>
+              <option value="added">Recently added</option>
+              <option value="album">Artist → Album → Track number</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </label>
+          <label>
+            <span>Audio levels</span>
+            <select data-level-filter disabled>
+              <option value="all">All levels</option>
+              <option value="flagged">Flagged only</option>
+            </select>
+          </label>
+        </div>
+        <p class="library-summary" data-level-limits></p>
+        <div class="library-summary">
+          <p data-library-count role="status"></p>
+          <p data-library-metadata role="status" hidden></p>
+          <p data-rotation-refresh role="status" hidden>Library changes saved. Waiting for the transmitter to confirm the rotation refresh.</p>
+        </div>
+        <table class="library-table" aria-label="Music library tracks">
+          <thead><tr><th scope="col">Track</th><th scope="col">Audio levels</th><th scope="col">Size</th><th scope="col">Added</th><th scope="col" class="library-memberships">Playlists</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody data-library-list><tr><td colspan="6" class="library-empty">Loading library…</td></tr></tbody>
+        </table>
+        <nav class="list-pager" aria-label="Music library pages" data-library-pager hidden></nav>
+      </section>
+    </section>
+    <section class="studio-page" id="view-playlist" aria-labelledby="playlist-heading" hidden>
+      <h1 id="playlist-heading" tabindex="-1">Playlist</h1>
+      <section class="transmit-panel playlists-panel" aria-labelledby="playlists-title">
+        <div class="library-head">
+          <h2 id="playlists-title">Playlists</h2>
+          <button class="button primary" type="button" data-new-playlist disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            New playlist
+          </button>
+        </div>
+        <div class="playlist-settings">
+          <p data-playlist-source>Checking broadcast source…</p>
+          <label class="playlist-repeat">
+            <input type="checkbox" role="switch" data-playlist-repeat disabled>
+            Auto repeat
+          </label>
+          <button class="button secondary" type="button" data-library-rotation hidden>Use library rotation</button>
+        </div>
+        <p class="library-feedback" role="status" data-playlist-switch-status hidden></p>
+        <p class="library-feedback" role="status" data-playlist-feedback></p>
+        <ul class="playlist-list" data-playlist-list><li class="playlist-empty">Loading playlists…</li></ul>
+        <nav class="list-pager" aria-label="Saved playlist pages" data-playlist-pager hidden></nav>
+      </section>
+
+    </section>
+
+    <section class="studio-page" id="view-schedule" aria-labelledby="schedule-heading" hidden>
+      <h1 id="schedule-heading" tabindex="-1">Schedule</h1>
+      <section class="transmit-panel program-panel" aria-labelledby="program-title">
+        <div class="library-head">
+          <h2 id="program-title">Daily schedule</h2>
+          <button class="button secondary" type="button" data-schedule-reload disabled>Reload schedule</button>
+        </div>
+        <p>Shows repeat daily in the station time zone. Choose a playlist to start it automatically when the show begins.</p>
+        <form class="program-form" data-schedule-form method="post" action="/transmit/schedule">
+          <fieldset class="program-fields" data-schedule-fields disabled>
+            <label class="program-field program-zone">
+              <span>Station time zone</span>
+              <input name="timeZone" data-schedule-timezone placeholder="Australia/Sydney" autocapitalize="none" spellcheck="false" maxlength="80" required>
+            </label>
+            <ul class="program-entry-list" data-schedule-rows>
+              <li class="program-empty">Loading schedule…</li>
+            </ul>
+            <nav class="list-pager" aria-label="Daily schedule pages" data-schedule-pager hidden></nav>
+            <div class="program-actions">
+              <button class="button secondary" type="button" data-schedule-add>Add show</button>
+              <button class="button primary" type="submit" data-schedule-save disabled>Save and publish</button>
+            </div>
+          </fieldset>
+        </form>
+        <p class="program-feedback" role="status" data-schedule-choices-feedback></p>
+        <p class="program-feedback" role="status" data-schedule-automation></p>
+        <p class="program-feedback" role="status" data-schedule-feedback></p>
+        <template data-schedule-template>
+          <li class="program-entry" data-schedule-entry>
+            <label class="program-field program-name"><span>Show title</span><input name="title" maxlength="80" required></label>
+            <label class="program-field program-start"><span>Start</span><input name="start" type="time" required></label>
+            <label class="program-field program-end"><span>End</span><input name="end" type="time" required></label>
+            <button class="button secondary program-remove" type="button" data-schedule-remove>Remove</button>
+            <label class="program-field program-playlist"><span>Playlist at start</span><select name="playlistId"><option value="">Keep current playback</option></select></label>
+            <label class="program-field program-description"><span>Show description (optional)</span><input name="description" maxlength="160"></label>
+            <div class="program-picture">
+              <img data-picture-preview alt="" width="56" height="56" hidden>
+              <canvas data-picture-draft width="256" height="256" role="img" aria-label="New show picture preview" hidden></canvas>
+              <label class="program-field"><span>Show picture</span><input name="picture" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG or WebP · up to 10 MiB</small></label>
+              <button class="button secondary" type="button" data-picture-remove hidden>Remove upload</button>
+              <p class="program-feedback" data-picture-feedback role="status"></p>
+            </div>
+          </li>
+        </template>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="operation-dialog" data-operation-dialog aria-labelledby="operation-title">
+    <form method="dialog">
+      <h2 id="operation-title" data-operation-title></h2>
+      <p data-operation-message></p>
+      <div class="dialog-actions">
+        <button class="button secondary" value="cancel" autofocus>Cancel</button>
+        <button class="button primary" value="confirm" data-operation-confirm>Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="operation-dialog playlist-editor" data-playlist-editor aria-labelledby="playlist-editor-title">
+    <form class="playlist-form" data-playlist-form method="post" action="/transmit/playlists">
+      <h2 id="playlist-editor-title" data-playlist-editor-title>New playlist</h2>
+      <label for="playlist-name">Playlist name</label>
+      <input id="playlist-name" name="name" type="text" maxlength="80" required autofocus>
+      <div class="playlist-picker">
+        <section aria-labelledby="playlist-library-title">
+          <h3 id="playlist-library-title">Music library</h3>
+          <label class="sr-only" for="playlist-search">Search tracks by artist, album, or title</label>
+          <input id="playlist-search" type="search" placeholder="Artist, album, or title" data-playlist-search>
+          <ul class="playlist-pick-list" data-playlist-library></ul>
+          <nav class="list-pager" aria-label="Track picker pages" data-picker-pager hidden></nav>
+        </section>
+        <section aria-labelledby="playlist-order-title">
+          <h3 id="playlist-order-title">Play order</h3>
+          <ol class="playlist-pick-list playlist-order" data-playlist-order></ol>
+          <nav class="list-pager" aria-label="Play order pages" data-order-pager hidden></nav>
+        </section>
+      </div>
+      <p class="form-error" data-playlist-error role="alert" hidden></p>
+      <section data-playlist-conflict hidden>
+        <p data-playlist-saved-version></p>
+        <button type="button" class="button secondary" data-playlist-review>Keep my draft and edit against this version</button>
+      </section>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-cancel-playlist>Cancel</button>
+        <button class="button primary" type="submit" data-save-playlist>Save playlist</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="operation-dialog" data-password-dialog aria-labelledby="password-title">
+    <form class="password-form" data-password-form method="post" action="/transmit/account/password">
+      <h2 id="password-title">Change password</h2>
+      <label for="current-password">Current password</label>
+      <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required autofocus>
+      <label for="new-password">New password</label>
+      <input id="new-password" name="newPassword" type="password" autocomplete="new-password" required>
+      <label for="confirm-password">Confirm new password</label>
+      <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+      <p class="form-error" data-password-error role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button secondary" type="button" data-cancel-password>Cancel</button>
+        <button class="button primary" type="submit" data-save-password>Save password</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

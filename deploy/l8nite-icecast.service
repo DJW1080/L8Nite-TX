@@ -1,0 +1,19 @@
+[Unit]
+Description=L8Nite TX Icecast server
+After=network.target
+
+[Service]
+User=l8nite-icecast
+Group=l8nite-icecast
+LogsDirectory=l8nite-icecast
+LogsDirectoryMode=0750
+ExecStart=/usr/bin/icecast2 -c /etc/l8nite-tx/icecast.xml
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

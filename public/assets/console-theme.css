@@ -1,0 +1,193 @@
+/* The same palette tokens colour the receiver, the studio and their picker swatches. */
+:root, :where(.theme-swatches)[data-theme] {
+  --page: #040e17;
+  --surface: #081b27;
+  --panel-head: #0d293a;
+  --screen: #030f17;
+  --text: #f1f8fc;
+  --muted: #a3c5d4;
+  --accent: #4edbfa;
+  --secondary-accent: var(--accent);
+  --swatch-middle: var(--panel-head);
+  --key-accent: var(--accent);
+  --control-accent: var(--key-accent);
+  --key-ink: #04111c;
+  --bar-colour: #44e478;
+  --frame: #214457;
+}
+[data-theme="ultraviolet"] {
+  --page: #0c0817;
+  --surface: #140d23;
+  --panel-head: #29143e;
+  --screen: #0c0717;
+  --text: #faf4ff;
+  --muted: #d2b5e9;
+  --accent: #dc75ff;
+  --key-accent: #c754fa;
+  --control-accent: #e85df9;
+  --frame: #463054;
+}
+[data-theme="amber"] {
+  --page: #120e09;
+  --surface: #1d1810;
+  --panel-head: #30261b;
+  --screen: #110e09;
+  --text: #fff4db;
+  --muted: #dec89f;
+  --accent: #ffbf45;
+  --frame: #564129;
+}
+[data-theme="phosphor"] {
+  --page: #000e06;
+  --surface: #031b0c;
+  --panel-head: #092d15;
+  --screen: #021107;
+  --text: #daffe2;
+  --muted: #acd7b6;
+  --accent: #64f778;
+  --frame: #205333;
+}
+[data-theme="neon"] {
+  --page: #020e20;
+  --surface: #071a2d;
+  --panel-head: #0b2641;
+  --screen: #020f1e;
+  --text: #effaff;
+  --muted: #a8cede;
+  --accent: #32d8ff;
+  --secondary-accent: #ff57bd;
+  --swatch-middle: var(--accent);
+  --control-accent: #ff37ac;
+  --frame: #19516e;
+}
+[data-theme="l8nite"] {
+  --page: #180e19;
+  --surface: #2a1928;
+  --panel-head: #402437;
+  --screen: #1c111d;
+  --text: #fff2e4;
+  --muted: #ddbcbc;
+  --accent: #ffbe84;
+  --secondary-accent: #ff98ad;
+  --control-accent: #ffbb78;
+  --receiver-control: var(--control-accent);
+  --receiver-control-text: #2a1928;
+  --frame: #714659;
+}
+[data-theme="tech"] {
+  --page: #10163a;
+  --surface: #172652;
+  --panel-head: #253c7e;
+  --screen: #0a1735;
+  --text: #f5faff;
+  --muted: #bcccf0;
+  --accent: #c7fa52;
+  --secondary-accent: #a4d8ff;
+  --receiver-control: var(--accent);
+  --receiver-control-text: #10163a;
+  --frame: #576fb1;
+}
+[data-theme="sea-glass"] {
+  color-scheme: light;
+  --page: #e0f0e9;
+  --surface: #f7fbf5;
+  --panel-head: #cee5da;
+  --screen: #ecf5ed;
+  --text: #123c38;
+  --muted: #3c625a;
+  --accent: #006657;
+  --secondary-accent: #226a60;
+  --control-accent: #8bd8b9;
+  --receiver-control: #167765;
+  --receiver-control-text: white;
+  --key-accent: #9edfc6;
+  --key-ink: #103932;
+  --frame: #94baaa;
+  --live-text: #9c233e;
+  --error: #972f37;
+}
+:root[data-theme="l8nite"] :is(.receiver-heading, .panel-heading, .programme-spectrum figcaption, .studio-nav) {
+  background-image: linear-gradient(105deg, #5b3042, var(--panel-head) 60%, #342032);
+}
+:root[data-theme="tech"] :is(.receiver-heading, .panel-heading, .programme-spectrum figcaption, .studio-nav) {
+  background-image: linear-gradient(90deg, #a4d8ff0c 1px, transparent 1px), linear-gradient(#a4d8ff0c 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+:root[data-theme="sea-glass"] .spectrum-display {
+  --screen: #153833;
+  --screen-muted: #c1dfcc;
+  --muted: var(--screen-muted);
+  --line: #38594c;
+  color-scheme: dark;
+}
+:root[data-theme="light"], .theme-swatches[data-theme="light"] {
+  color-scheme: light;
+  --page: #e9eff4;
+  --surface: #f4f7fa;
+  --panel-head: #e6edf4;
+  --screen: #f7f9fc;
+  --text: #102942;
+  --muted: #415e76;
+  --accent: #006b9d;
+  --key-accent: #35caff;
+  --bar-colour: #087cd0;
+  --frame: #b1c7d7;
+}
+:root, :where(.theme-swatches)[data-theme], :root[data-theme="light"] {
+  --input: var(--page);
+  --surface-raised: var(--panel-head);
+  --accent-hover: color-mix(in srgb, var(--accent), var(--text) 28%);
+  --key-top: var(--panel-head);
+  --key-base: var(--surface);
+  --edge-light: color-mix(in srgb, var(--panel-head), var(--accent) 16%);
+  --case-edge: var(--frame);
+  --line: color-mix(in srgb, var(--frame), var(--surface) 28%);
+  --line-strong: color-mix(in srgb, var(--frame), var(--muted) 45%);
+  --screen-muted: var(--muted);
+  --screen-ink: var(--text);
+  --screen-accent: var(--secondary-accent);
+  --screen-rule: var(--frame);
+  --button-top: color-mix(in srgb, var(--control-accent), white 16%);
+  --button-base: var(--control-accent);
+  --button-edge: color-mix(in srgb, var(--control-accent), black 25%);
+  --button-highlight: color-mix(in srgb, var(--control-accent), white 65%);
+  --play-start: var(--control-accent);
+  --play-end: var(--button-base);
+  --play-ink: var(--key-ink);
+  --active-row: color-mix(in srgb, var(--surface), var(--accent) 10%);
+  --signal-text: var(--muted);
+  --signal-surface: var(--screen);
+  --signal-border: var(--line-strong);
+  --stripe: color-mix(in srgb, var(--text) 3%, transparent);
+}
+/* The original slate and sky-blue studio console. */
+[data-theme="classic"] {
+  --page: #192129;
+  --surface: #2b3540;
+  --surface-raised: #34414e;
+  --input: #1c2630;
+  --text: #edf2f5;
+  --muted: #b1bfca;
+  --accent: #62d4ff;
+  --accent-hover: #9de6ff;
+  --line: #475460;
+  --line-strong: #667784;
+  --panel-head: #3b4855;
+  --edge-light: #566471;
+  --frame: #475460;
+  --case-edge: #101820;
+  --key-top: #465562;
+  --key-base: #35414c;
+  --stripe: #ffffff06;
+  --screen: #101b24;
+  --screen-ink: #f1f7fb;
+  --screen-muted: #9caebb;
+  --screen-accent: #83dcff;
+  --screen-rule: #34434f;
+  --key-accent: #72d8fd;
+  --key-ink: #092333;
+  --button-top: #98e4ff;
+  --button-base: #5ac4ed;
+  --button-edge: #408aa6;
+  --button-highlight: #cbf2ff;
+}

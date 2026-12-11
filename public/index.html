@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-default-theme="light" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf2f9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="L8Nite TX — Live Online Radio">
+  <meta property="og:description" content="Independent internet radio. Tune in live and explore the daily lineup.">
+  <meta property="og:url" content="https://l8nitetx.com/">
+  <meta property="og:image" content="https://l8nitetx.com/assets/station-cover.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://l8nitetx.com/">
+  <meta name="description" content="L8Nite TX is independent late-night internet radio.">
+  <title>L8Nite TX — Live Online Radio</title>
+  <link rel="icon" href="./assets/signal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/theme.css?v=neon-library">
+  <link rel="stylesheet" href="./styles.css?v=listener-layout">
+  <link rel="stylesheet" href="./assets/air-light.css?v=mobile-uptime">
+  <link rel="stylesheet" href="./assets/console-theme.css?v=neon-library">
+  <link rel="stylesheet" href="./assets/spectrum.css?v=daylight-white">
+  <link rel="stylesheet" href="./assets/listener-console.css?v=neon-library">
+  <script src="./assets/theme.js?v=neon-library"></script>
+  <script type="module" src="./assets/listener-nav.js?v=header-history"></script>
+  <script type="module" src="./radio.js?v=mobile-clock-4"></script>
+</head>
+<body>
+  <a class="skip-link" href="#listen">Skip to the player</a>
+
+  <header class="masthead shell">
+    <div class="station-brand">
+      <svg class="station-mark" viewBox="0 0 56 56" width="46" height="46" aria-hidden="true">
+        <path d="M19.5 20a12 12 0 0 0 0 16m17-16a12 12 0 0 1 0 16M14 15a19 19 0 0 0 0 26m28-26a19 19 0 0 1 0 26"/><circle cx="28" cy="28" r="4"/>
+      </svg>
+      <div><p class="kicker masthead-kicker">Internet radio</p><h1>L8Nite <b>TX</b></h1><p class="station-signature">Music Technology After Dark</p></div>
+    </div>
+    <nav class="station-nav" aria-label="Station">
+      <a href="#home" aria-current="page"><svg aria-hidden="true"><use href="./assets/listener-icons.svg?v=station-guide#home"></use></svg>Home</a>
+      <a href="#schedule"><svg aria-hidden="true"><use href="./assets/listener-icons.svg?v=station-guide#music"></use></svg>Schedule</a>
+      <a href="#recent"><svg aria-hidden="true"><use href="./assets/listener-icons.svg?v=station-guide#list"></use></svg>Recently played</a>
+      <a href="#about"><svg aria-hidden="true"><use href="./assets/listener-icons.svg?v=station-guide#info"></use></svg>About</a>
+    </nav>
+    <div class="header-broadcast">
+      <div class="air-status">
+        <span class="signal" data-signal role="status">
+          <span class="air-light" aria-hidden="true"></span>
+          <span data-signal-label>Connecting</span>
+        </span>
+        <span class="broadcast-uptime" data-broadcast-uptime hidden>
+          <span>Uptime</span>
+          <span data-uptime-value role="timer" aria-label="Broadcast uptime"></span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="player" id="listen" tabindex="-1" aria-labelledby="now-playing-label">
+      <div class="now-panel">
+        <header class="receiver-heading">
+          <h2 id="now-playing-label">Now playing</h2>
+          <span class="receiver-format"><strong data-stream-quality>—</strong><svg aria-hidden="true"><use href="./assets/listener-icons.svg?v=station-guide#bar-chart-2"></use></svg></span>
+        </header>
+        <div class="receiver-screen">
+          <div class="player-track-text">
+            <div aria-live="polite" aria-atomic="true">
+              <h3 data-now-title>Late-night radio</h3>
+              <p class="track-artist" data-now-artist></p>
+            </div>
+            <p class="player-caption" data-playback-caption hidden>Press play to tune in</p>
+          </div>
+          <div class="player-cover" aria-hidden="true">
+            <img src="./assets/station-cover.jpg" alt="" width="310" height="310">
+            <img data-now-artwork alt="" width="310" height="310" hidden>
+          </div>
+          <div class="player-meter">
+            <div class="player-timing" data-track-timing hidden>
+              <progress data-track-progress aria-label="Track progress" value="0" max="1" hidden></progress>
+              <div class="player-times" role="timer" aria-label="Track timing">
+                <span data-track-elapsed></span>
+                <span data-track-total hidden>/ <span data-track-duration></span></span>
+              </div>
+            </div>
+          </div>
+          <p class="programme-chip" data-scheduled-show hidden><span>Scheduled</span><span data-show-name></span></p>
+        </div>
+      </div>
+      <div class="output-panel">
+        <figure class="programme-spectrum" aria-labelledby="spectrum-caption">
+          <figcaption id="spectrum-caption">Stereo spectrum <small class="spectrum-range" title="Band levels from −72 to 0 dBFS. Red steps at −12, −8 and −4 dBFS.">Red ≥ −12 dBFS</small> <span data-spectrum-status role="status">Standby</span></figcaption>
+          <div class="spectrum-display">
+            <div class="spectrum-channel">
+              <span>Left</span>
+              <svg viewBox="0 0 360 70" preserveAspectRatio="none" role="img" aria-label="Left channel frequency spectrum">
+                <desc></desc>
+                <defs>
+                  <!-- One frequency column, with three red, three yellow and eight lower-level LEDs. -->
+                  <pattern id="spectrum-levels" patternUnits="userSpaceOnUse" width="10" height="70">
+                    <g fill="none" stroke-width="8" stroke-dasharray="3.6 1.4" shape-rendering="crispEdges">
+                      <path class="spectrum-led-red" d="M5 0v15"/>
+                      <path class="spectrum-led-yellow" d="M5 15v15"/>
+                      <path class="spectrum-led-base" d="M5 30v40"/>
+                    </g>
+                  </pattern>
+                </defs>
+                <rect class="spectrum-unlit" width="360" height="70" fill="url(#spectrum-levels)"/>
+                <path data-spectrum-bars fill="url(#spectrum-levels) #52dc80"></path>
+              </svg>
+            </div>
+            <div class="spectrum-channel">
+              <span>Right</span>
+              <svg viewBox="0 0 360 70" preserveAspectRatio="none" role="img" aria-label="Right channel frequency spectrum">
+                <desc></desc>
+                <rect class="spectrum-unlit" width="360" height="70" fill="url(#spectrum-levels)"/>
+                <path data-spectrum-bars fill="url(#spectrum-levels) #52dc80"></path>
+              </svg>
+            </div>
+            <div class="spectrum-scale"><span>32 Hz</span><span>64</span><span>128</span><span>256</span><span>512</span><span>1k</span><span>2k</span><span>4k</span><span>8k</span><span>16k</span></div>
+          </div>
+        </figure>
+        <div class="player-controls">
+          <button class="player-play" type="button" data-play aria-label="Play" disabled>
+            <svg class="play-icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.87l13 7.5a1 1 0 0 1 0 1.74l-13 7.5A1 1 0 0 1 6 19.5z" fill="currentColor"/></svg>
+            <svg class="stop-icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>
+            <span data-play-label>Play</span>
+          </button>
+          <div class="player-volume level-control" role="group" aria-label="Audio volume">
+            <button class="mute control-label" type="button" aria-pressed="false" data-mute>
+              <svg class="volume-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 9a4.2 4.2 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+              <svg class="mute-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zM16 10l5 5m0-5-5 5"/></svg>
+              <span>Mute</span>
+            </button>
+            <input id="listener-volume" type="range" min="0" max="100" step="1" value="70" aria-label="Volume" data-volume>
+            <output class="control-reading" for="listener-volume" data-volume-value aria-hidden="true">70%</output>
+            <small data-phone-volume hidden>Use phone volume buttons</small>
+          </div>
+          <div class="player-balance level-control" data-player-balance hidden>
+            <label class="control-label" for="speaker-balance">Speaker balance</label>
+            <input id="speaker-balance" type="range" min="-100" max="100" step="1" value="0" aria-valuetext="Centre">
+            <div class="balance-reading control-reading"><span aria-hidden="true">L</span><output for="speaker-balance">Centre</output><span aria-hidden="true">R</span></div>
+          </div>
+          <div class="stream-quality level-control">
+            <label class="control-label" for="listener-buffer">Buffer</label>
+            <meter id="listener-buffer" min="0" max="10" value="0" aria-label="Audio buffered ahead" data-stream-buffer></meter>
+            <span class="control-reading" data-buffer-label>Idle</span>
+          </div>
+          <p class="player-feedback" data-message role="status"></p>
+          <button class="player-retry" data-retry type="button" hidden>Retry</button>
+        </div>
+      </div>
+      <noscript><p class="player-caption">Enable JavaScript to use the station player.</p></noscript>
+    </section>
+
+    <div class="station-grid">
+      <section class="station-panel" id="schedule" tabindex="-1" aria-labelledby="schedule-title">
+        <header class="panel-heading">
+          <h2 id="schedule-title"><svg aria-hidden="true"><use href="./assets/listener-icons.svg?v=station-guide#clock"></use></svg>Today’s schedule</h2>
+          <p class="panel-caption" data-schedule-zone hidden></p>
+        </header>
+        <ul class="schedule-list" data-schedule><li class="schedule-empty">No schedule published.</li></ul>
+      </section>
+      <section class="station-panel" id="recent" tabindex="-1" hidden aria-labelledby="recent-title">
+        <header class="panel-heading">
+          <h2 id="recent-title">Recently played</h2>
+          <svg aria-hidden="true"><use href="./assets/listener-icons.svg?v=station-guide#music"></use></svg>
+        </header>
+        <ol class="history" data-history></ol>
+      </section>
+    </div>
+    <section class="station-panel about-station" id="about" tabindex="-1" aria-labelledby="about-title" hidden>
+      <header class="panel-heading"><h2 id="about-title">About L8Nite TX</h2></header>
+      <div class="about-copy">
+        <p>L8Nite TX is an independent internet radio station playing electronic music around the clock.</p>
+        <p><span data-about-zone></span>Explore the <a href="#schedule">schedule</a> or see what’s <a href="#recent">recently played</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="stop-dialog" aria-labelledby="stop-title">
+    <h2 id="stop-title">Stop listening?</h2>
+    <form method="dialog">
+      <button type="submit" value="cancel" autofocus>Cancel</button>
+      <button type="submit" value="stop">Stop listening</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner shell">
+      <div class="footer-info" role="group" aria-label="Station information" tabindex="0">
+        <span class="footer-brand"><strong>L8Nite TX</strong><span class="footer-extra"> Music Technology After Dark</span></span>
+        <span>24/7 · FLAC<span class="footer-extra"> · Online worldwide</span></span>
+        <span class="footer-extra">Est 2026</span>
+      </div>
+      <a class="footer-control" href="./transmit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></svg>
+        Login
+      </a>
+      <details class="theme-picker" hidden>
+        <summary class="footer-control" aria-label="Choose colour theme" title="Choose colour theme">
+          <svg class="theme-symbol" width="16" height="16" aria-hidden="true"><use href="./assets/listener-icons.svg?v=station-guide#sun"></use></svg>
+          Theme
+        </summary>
+      </details>
+    </div>
+  </footer>
+</body>
+</html>

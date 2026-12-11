@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="robots" content="noindex">
+  <title>Login · L8Nite RX</title>
+  <link rel="icon" href="/assets/signal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/theme.css?v=neon-library">
+  <link rel="stylesheet" href="/assets/transmit.css?v=neon-library">
+  <link rel="stylesheet" href="/assets/studio-console.css?v=neon-library">
+  <script src="/assets/theme.js?v=neon-library"></script>
+  <script type="module" src="/assets/studio-pages.js"></script>
+</head>
+<body class="sign-in-page">
+  <header class="transmit-header transmit-shell">
+    <a class="transmit-brand" href="/" aria-label="L8Nite RX home">
+      <svg class="transmit-mark" viewBox="0 0 56 56" width="44" height="44" aria-hidden="true"><path d="M19.5 20a12 12 0 0 0 0 16m17-16a12 12 0 0 1 0 16M14 15a19 19 0 0 0 0 26m28-26a19 19 0 0 1 0 26"/><circle cx="28" cy="28" r="4"/></svg>
+      <span>L8Nite <b>RX</b></span>
+    </a>
+    <span class="console-name">Studio console</span>
+    <div class="header-actions">
+      <a class="button secondary" href="/">Back</a>
+      <details class="theme-picker" hidden>
+        <summary aria-label="Choose colour theme" title="Choose colour theme"><span class="theme-swatches" aria-hidden="true"></span><svg class="theme-symbol" width="18" height="18" aria-hidden="true"><use href="/assets/listener-icons.svg?v=six-themes#sun"></use></svg><span class="theme-caption">Theme</span></summary>
+      </details>
+    </div>
+  </header>
+
+  <main class="sign-in-shell" aria-labelledby="sign-in-title">
+    <div class="sign-in-content">
+      <h1 id="sign-in-title">Login</h1>
+      <form class="sign-in-form" method="post" action="/transmit/login">
+        <input type="hidden" name="theme">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" maxlength="64" autocapitalize="none" spellcheck="false" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" autocomplete="current-password" required>
+        <!-- AUTH_ERROR -->
+        <button class="button primary" type="submit">
+          Sign in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="sign-in-art" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+:root {
+  color-scheme: dark;
+  --page: #080a0f;
+  --top-glow: #0c2739;
+  --side-glow: #08202c;
+  --surface: #101622;
+  --player-start: #152332;
+  --player-end: #0c121b;
+  --line: #243041;
+  --text: #f4f8ff;
+  --muted: #95a9c1;
+  --accent: #00c3ec;
+  --play-start: #33d8e9;
+  --play-end: #00addb;
+  --play-ink: #02131e;
+  --title-start: #d2f7ff;
+  --title-end: #7cdef6;
+  --signal-text: #a9bcd0;
+  --signal-surface: #152032;
+  --signal-border: #34465b;
+  --live-text: #ff7585;
+  --live-surface: #551d2b55;
+  --live-border: #943346;
+  --input: #0c121b;
+  --surface-raised: #152332;
+  --line-strong: #34465b;
+  --accent-hover: #8aeaff;
+  --action-hover: #8aeaff;
+  --error: #ffadba;
+  --active-row: #0c2939b8;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f0f6fa;
+  --top-glow: #d8f2ff;
+  --side-glow: #deeff8;
+  --surface: #fcfeff;
+  --player-start: #fcfeff;
+  --player-end: #e8f3fa;
+  --line: #cbdce6;
+  --text: #142232;
+  --muted: #496177;
+  --accent: #006e92;
+  --play-start: #34d4e8;
+  --play-end: #19acd2;
+  --title-start: #114b65;
+  --title-end: #007da1;
+  --signal-text: #425c6e;
+  --signal-surface: #ebf3f8;
+  --signal-border: #bccfdb;
+  --live-text: #a51d39;
+  --live-surface: #fae3e8;
+  --live-border: #d27b8c;
+  --active-row: #dbeff8;
+  --input: #f3f8fb;
+  --surface-raised: #e8f3fa;
+  --line-strong: #829bad;
+  --accent-hover: #005776;
+  --action-hover: #53d9e9;
+  --error: #a31d36;
+}
+
+.theme-picker { position: relative; flex: none; text-align: start; }
+.theme-picker[hidden] { display: none; }
+.theme-picker summary {
+  display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px;
+  padding: 0 10px; border: 1px solid var(--case-edge); border-radius: 4px;
+  color: var(--text); background: linear-gradient(var(--key-top), var(--key-base));
+  box-shadow: inset 0 1px var(--edge-light); cursor: pointer; list-style: none;
+  font-size: 13px; font-weight: 650;
+}
+.theme-picker .theme-symbol { display: none; }
+.theme-picker summary::-webkit-details-marker { display: none; }
+.theme-picker[open] summary, .theme-picker summary:hover { border-color: var(--accent); }
+.theme-picker summary::after {
+  content: ''; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.theme-picker[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.theme-swatches {
+  display: inline-block; width: 32px; height: 17px; border: 1px solid #ffffff55; border-radius: 3px;
+  background: linear-gradient(90deg, var(--screen) 33%, var(--swatch-middle) 33% 66%, var(--control-accent) 66%);
+}
+.theme-picker summary .theme-swatches { width: 21px; height: 14px; }
+.theme-picker fieldset {
+  position: absolute; z-index: 5; inset: calc(100% + 6px) 0 auto auto;
+  width: 200px; max-width: calc(100vw - 20px); min-width: 0; margin: 0; padding: 6px;
+  max-height: max(6rem, calc(100dvh - 10rem)); overflow-y: auto;
+  border: 1px solid var(--line-strong); border-radius: 5px;
+  background: var(--surface); color: var(--text); box-shadow: 0 7px 22px #0005;
+}
+.theme-picker legend {
+  float: left; width: 100%; padding: 5px 8px 7px; color: var(--muted);
+  font: 650 11px/1.4 var(--mono); letter-spacing: .035em;
+}
+.theme-picker label {
+  clear: both; display: flex; align-items: center; gap: 10px; min-height: 40px;
+  padding: 5px 8px; border-radius: 3px; cursor: pointer; font-size: 14px; font-weight: 550;
+}
+.theme-picker label:hover, .theme-picker label:has(:checked) { background: var(--input); }
+.theme-picker label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.theme-picker input { margin: 0 0 0 auto; width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+@media (max-width: 620px) {
+  .theme-picker summary { min-width: 42px; min-height: 42px; padding-inline: 6px; gap: 4px; }
+  .theme-picker summary :is(.theme-caption, .theme-swatches), .theme-picker summary::after { display: none; }
+  .theme-picker .theme-symbol { display: block; color: var(--accent); }
+}

@@ -1,0 +1,29 @@
+[Unit]
+Description=L8Nite TX broadcast automation
+Wants=l8nite-icecast.service
+After=l8nite-icecast.service
+
+[Service]
+User=l8nite-radio
+Group=l8nite-radio
+WorkingDirectory=/var/lib/l8nite-tx
+LoadCredential=microphone:/etc/l8nite-tx/microphone
+LoadCredential=icecast-source:/etc/l8nite-tx/icecast-source
+LoadCredential=studio:/etc/l8nite-tx/studio
+CacheDirectory=l8nite-tx
+RuntimeDirectory=l8nite-tx
+RuntimeDirectoryMode=0750
+UMask=0007
+Environment=XDG_CACHE_HOME=/var/cache/l8nite-tx
+ExecStartPre=/usr/bin/liquidsoap --check /etc/l8nite-tx/station.liq
+ExecStart=/usr/bin/liquidsoap /etc/l8nite-tx/station.liq
+Restart=always
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/l8nite-tx/state
+
+[Install]
+WantedBy=multi-user.target
